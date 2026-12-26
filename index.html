@@ -1,268 +1,69 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portfólio de Ingrid Ferreira, graduada em Análise e Desenvolvimento de Sistemas, com foco em Análise de Dados e Business Intelligence. Projetos em Power BI, DAX e Excel.">
-  <meta name="theme-color" content="#1c1d1a">
-  <title>Ingrid Ferreira | Análise de Dados &amp; BI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f3f1e8;
-      --ink: #1c1d1a;
-      --muted: #575950;
-      --line: #c5c6b9;
-      --lime: #d7ee77;
-      --display: "Space Grotesk", "DM Sans", sans-serif;
-      font-family: "DM Sans", sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55; }
-    h1, h2, h3, h4, p, figure, dl { margin: 0; }
-    h1, h2, h3, .brand { font-family: var(--display); line-height: 1.05; }
-    h2 { font-size: clamp(2.1rem, 5.4vw, 4.8rem); letter-spacing: -.065em; }
-    h3 { font-size: 1.55rem; letter-spacing: -.045em; }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:hover, summary:hover { text-decoration-thickness: 2px; }
-    :focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-    .wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
-    .eyebrow { font-family: var(--display); font-size: .76rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-    .masthead, footer { color: var(--paper); background: var(--ink); }
-    nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 22px; border-bottom: 1px solid #55564d; }
-    .brand { color: var(--lime); font-size: 1.2rem; font-weight: 700; letter-spacing: -.05em; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .9rem; }
-    .nav-links a { text-decoration: none; }
-    .nav-links a:hover { color: var(--lime); text-decoration: underline; }
-    .hero { padding-block: clamp(38px, 6vw, 78px) 45px; }
-    .hero h1 { font-size: clamp(2.8rem, 10vw, 9rem); font-weight: 700; letter-spacing: -.075em; }
-    .hero-grid { margin-top: 26px; display: grid; align-items: end; grid-template-columns: 1.4fr 1fr; gap: clamp(24px, 6vw, 90px); }
-    .hero-copy { padding-bottom: 12px; }
-    .hero-role { font-family: var(--display); font-size: clamp(1.55rem, 3.5vw, 3.2rem); line-height: 1.06; letter-spacing: -.055em; color: var(--lime); margin-bottom: 16px; }
-    .hero-intro { color: #e1e1d7; max-width: 43ch; }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 22px; }
-    .button { display: inline-flex; gap: 16px; align-items: center; padding: 9px 13px; color: var(--ink); background: var(--lime); text-decoration: none; font-weight: 700; }
-    .button:hover { background: #ebf6ba; }
-    .portrait { justify-self: end; display: grid; grid-template-columns: auto auto; align-items: end; gap: 10px; }
-    .portrait-crop { width: clamp(145px, 23vw, 285px); aspect-ratio: 1; position: relative; overflow: hidden; border-radius: 50%; }
-    .portrait img { position: absolute; width: 122.6%; height: auto; top: -18.2%; left: -11.1%; }
-    .portrait figcaption { color: var(--lime); font: 500 .76rem/1.4 var(--display); writing-mode: vertical-rl; transform: rotate(180deg); }
-    main section { padding-block: clamp(42px, 6vw, 76px); border-bottom: 1px solid var(--line); }
-    .section-title { margin-bottom: 24px; }
-    .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(22px, 4vw, 48px); padding: clamp(18px, 4vw, 42px); background: var(--lime); }
-    .feature h3 { margin: 10px 0; font-size: clamp(2rem, 5vw, 4rem); }
-    .feature h4 { margin: 16px 0 4px; }
-    .feature p { max-width: 48ch; }
-    .feature .button { color: var(--paper); background: var(--ink); }
-    .feature .button:hover { background: #393b32; }
-    .panel { align-self: center; }
-    .panel h4 { margin: 0 0 8px; font: 600 .86rem var(--display); }
-    .panel dl div { border-top: 1px solid #7d8e47; padding: 9px 0; }
-    .panel dt { font-weight: 700; }
-    .panel dd { margin: 0; font-size: .9rem; }
-    .cards { margin-top: 16px; }
-    .card { display: grid; grid-template-columns: 90px minmax(135px, 1fr) minmax(150px, 1.45fr) minmax(125px, auto); gap: 12px 20px; align-items: baseline; padding: 19px 0; border-bottom: 1px solid var(--line); }
-    .card p:not(.eyebrow), .about p, .skills dd { color: var(--muted); }
-    .card a { font-size: .89rem; font-weight: 700; }
-    details { margin-top: 20px; }
-    summary { width: fit-content; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: .25em; }
-    details .card { grid-template-columns: 1fr 1.2fr 1fr 1fr; }
-    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 8vw, 100px); }
-    .about p + p { margin-top: 12px; }
-    .formation { margin-top: 20px; padding-left: 12px; border-left: 3px solid #718337; }
-    .formation span { display: block; color: var(--muted); font-size: .93rem; }
-    .skills div { padding-block: 10px; border-top: 1px solid var(--line); }
-    .skills dt { font-weight: 700; }
-    .skills dd { margin: 2px 0 0; }
-    .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
-    .credentials li { padding: 16px 0; border-top: 1px solid var(--line); }
-    .credentials strong { display: block; font-family: var(--display); font-size: 1.18rem; }
-    .credentials time { color: var(--muted); font-size: .88rem; }
-    footer .wrap { padding-block: 44px; }
-    footer .eyebrow { color: var(--lime); margin-bottom: 8px; }
-    footer h2 { margin-bottom: 10px; }
-    .skip { position: absolute; left: 12px; top: -100px; padding: 9px 14px; background: white; z-index: 1; }
-    .skip:focus { top: 12px; }
-    @media (max-width: 780px) {
-      .feature, .profile-grid, .credentials { grid-template-columns: 1fr; }
-      .card, details .card { grid-template-columns: 1fr 1.4fr; }
-    }
-    @media (max-width: 520px) {
-      .wrap { width: calc(100% - 32px); }
-      nav { align-items: flex-start; flex-direction: column; padding-block: 15px; }
-      .nav-links { gap: 7px 14px; }
-      .hero-grid { align-items: start; grid-template-columns: 1fr; gap: 18px; }
-      .portrait { justify-self: start; }
-      .card, details .card { grid-template-columns: 1fr; gap: 5px; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f1e6">
+<meta name="description" content="Ingrid Ferreira — Logística Internacional, Power BI e Inteligência de Dados. Experiência em exportações marítimas, indicadores, planejamento e projetos de Business Intelligence.">
+<title>Ingrid Ferreira | Logística &amp; Inteligência de Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f7f1e6;--cream:#fffcf6;--ink:#3c2b23;--muted:#796759;--brown:#684a39;--deep:#4c3529;--gold:#b78d51;--lightgold:#ecdfc6;--line:#e2d4c0;--green:#607769;--shadow:0 15px 40px rgba(78,50,35,.08);--display:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}a{color:inherit;text-decoration:none}button,summary,a{touch-action:manipulation}a:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:5px}img{display:block;max-width:100%}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--display);line-height:1.12;letter-spacing:-.035em;font-weight:600}h1{font-size:clamp(2.5rem,5.35vw,5.1rem)}h2{font-size:clamp(2rem,4vw,3.4rem)}h3{font-size:clamp(1.4rem,2.2vw,2rem)}p{color:var(--muted)}.wrap{width:min(1180px,calc(100% - 64px));margin:auto}.skip{position:absolute;top:-60px;left:12px;padding:8px;background:var(--cream);z-index:5}.skip:focus{top:8px}.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#896738}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:86px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;white-space:nowrap}.monogram{display:grid;place-items:center;background:var(--brown);color:#fff8e6;border-radius:14px 14px 14px 5px;width:39px;height:39px;font-family:var(--display);font-size:1.1rem}.nav-links{display:flex;flex-wrap:wrap;gap:25px;align-items:center;font-size:.9rem;font-weight:600;color:var(--muted)}.nav-links a:hover,.textlink:hover{color:var(--brown);text-decoration:underline;text-underline-offset:5px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--brown);color:#fffdf8;border:1px solid var(--brown);border-radius:10px;padding:12px 20px;font-size:.9rem;font-weight:700;line-height:1.4;transition:transform .18s,background .18s}.btn:hover{background:var(--deep);transform:translateY(-2px)}.btn.alt{background:var(--cream);color:var(--brown);border-color:var(--line)}.btn.alt:hover{background:#ebe1d0}.btn.small{padding:10px 15px;font-size:.84rem}.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,78px);align-items:center;padding:76px 0 68px}.hero-copy{padding:8px 0}.hero h1{margin:14px 0 20px}.hero h1 em{color:#986e36;font-style:normal}.hero-desc{font-size:1.1rem;max-width:52ch}.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:26px}.hero-art{position:relative;min-width:0;padding-bottom:32px}.art-frame{border:8px solid var(--cream);border-radius:28px;overflow:hidden;background:#ead7ad;box-shadow:var(--shadow)}.art-frame img{width:100%;aspect-ratio:1.23;object-fit:cover;object-position:54% center}.art-label{position:absolute;top:22px;left:22px;padding:8px 13px;border-radius:99px;background:#fffdf4e8;color:var(--brown);font-weight:700;font-size:.75rem;box-shadow:0 4px 20px #583b2820}.profile-float{position:absolute;bottom:0;right:18px;display:flex;align-items:center;gap:13px;padding:12px 18px 12px 12px;border:1px solid #e8d9bf;border-radius:18px;background:var(--cream);box-shadow:0 12px 28px #684a3920}.avatar{width:58px;height:58px;border-radius:50%;overflow:hidden;position:relative;flex-shrink:0;background:#e2cdb5}.avatar img{position:absolute;width:123%;max-width:none;left:-11%;top:-18%;height:auto}.profile-float strong{display:block;font-size:.97rem;line-height:1.2}.profile-float span{font-size:.77rem;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);background:var(--cream);border-radius:18px;box-shadow:var(--shadow);padding:22px 0;margin-bottom:72px}.stat{padding:5px 26px;display:flex;align-items:center;gap:14px}.stat+.stat{border-left:1px solid var(--line)}.stat-symbol{display:grid;place-items:center;width:46px;height:46px;border:1px solid #e8d8bd;background:#f2e6d1;border-radius:13px;color:var(--brown);font-size:1.25rem;flex-shrink:0}.stat strong{display:block;font-family:var(--display);font-size:1.68rem;line-height:1.05;font-weight:600;letter-spacing:-.04em}.stat span:last-child{display:block;color:var(--muted);font-size:.78rem;line-height:1.35;margin-top:6px}.section{padding:72px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:30px}.section-head h2{margin-top:8px}.section-head p{max-width:39ch;font-size:.97rem}.projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}.project{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--cream);box-shadow:var(--shadow);display:flex;flex-direction:column}.project-cover{padding:24px 27px;min-height:205px;position:relative;display:flex;flex-direction:column;justify-content:space-between;background:#e8d9bd;overflow:hidden}.project-cover h3{position:relative;font-size:clamp(1.9rem,3vw,2.6rem);color:var(--deep);z-index:1}.project-cover .eyebrow{position:relative;z-index:1}.cover-logistics{background:linear-gradient(97deg,#efe2c9 0,#eedfc3 44%,#d7e1ca 100%)}.cover-logistics:after{content:"";position:absolute;inset:0 0 0 42%;background-image:url('assets/export-flow.jpg');background-position:63% center;background-size:cover;mask-image:linear-gradient(to right,transparent 0%,#000 40%);opacity:.95}.cover-logistics h3{max-width:12ch}.cover-power{background:#e8e0cc}.mini-dashboard{position:absolute;right:-8px;top:43px;width:48%;height:145px;transform:rotate(-7deg);padding:12px;border:5px solid #fffbf2;border-radius:12px;background:#f9f3e5;box-shadow:0 8px 18px #6c4b382b}.mini-dashboard .screen-title{font-size:.65rem;font-weight:700;color:var(--brown)}.mini-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin:6px 0 8px}.mini-metrics i{height:15px;background:#e4d2ae;border-radius:3px}.mini-chart{display:flex;gap:6px;align-items:flex-end;height:60px;border-bottom:1px solid #c9b89b;padding-left:4px}.mini-chart i{height:var(--h);background:#b58a51;flex:1;border-radius:3px 3px 0 0}.mini-chart i:nth-child(2n){background:#758a70}.project-body{padding:25px 27px 28px;display:flex;flex-direction:column;flex:1}.project-body>p{font-size:.96rem}.tags{display:flex;gap:6px;flex-wrap:wrap;margin:17px 0}.tag{font-size:.73rem;font-weight:600;border:1px solid #e4d6bd;background:#faf3e7;border-radius:40px;color:#755437;padding:4px 10px}.project-body .actions{margin-top:auto;padding-top:10px}.project-body .body-label{font-size:.79rem;font-weight:700;color:var(--brown);margin:10px 0 3px}.small-projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}.small-card{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:21px;display:flex;flex-direction:column;min-height:180px}.small-card h3{font-size:1.32rem;margin:6px 0 9px}.small-card p{font-size:.86rem}.small-card .textlink{margin-top:auto;padding-top:14px;font-weight:700;font-size:.83rem;color:var(--brown)}details{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;color:var(--brown);font-size:.9rem;font-weight:700}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:start}.about-card{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:var(--shadow)}.about-card p+p{margin-top:14px}.about-card h3{margin-bottom:10px}.journey{border-left:2px dashed #cfb48b;margin:25px 0 0 7px;padding:0 0 0 23px;display:grid;gap:20px}.journey-item{position:relative}.journey-item:before{content:"";position:absolute;left:-31px;top:5px;width:13px;height:13px;border-radius:50%;border:3px solid var(--paper);background:var(--gold)}.journey-item strong{display:block;color:var(--brown);font-size:1rem}.journey-item p{font-size:.85rem}.journey-item small{display:block;font-size:.74rem;color:#9a7e56;font-weight:600}.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.skill{border:1px solid var(--line);border-radius:15px;background:var(--cream);padding:22px}.skill h3{font-size:1.25rem;margin:9px 0}.skill p{font-size:.86rem}.skill-mark{display:grid;place-items:center;width:43px;height:43px;border-radius:12px;background:#efe2ca;color:var(--brown);font-weight:700;font-size:1rem;letter-spacing:-.04em}.cert-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.certificate{display:flex;gap:13px;align-items:center;background:#fffcf6;border:1px solid var(--line);border-radius:14px;padding:15px 18px}.cert-mark{display:grid;place-items:center;width:37px;height:37px;border-radius:11px;background:#f1e4ce;color:#88642e;flex-shrink:0;font-size:1.15rem}.certificate strong{display:block;font-size:.93rem}.certificate span{font-size:.77rem;color:var(--muted)}footer{background:var(--deep);color:#fff9ed;padding:52px 0 28px;border-radius:36px 36px 0 0}footer .foot-grid{display:flex;justify-content:space-between;align-items:center;gap:30px}footer h2{max-width:19ch}footer p{color:#e8dac9;margin-top:12px}.foot-links{display:flex;flex-wrap:wrap;gap:10px}.foot-links .btn{background:#f5e6d0;color:var(--deep);border-color:#f5e6d0}.foot-links .btn:hover{background:#fff9ed}.footer-note{border-top:1px solid #795d4a;margin-top:34px;padding-top:17px;color:#c9b6a4;font-size:.77rem}
+@media(max-width:900px){.wrap{width:min(100% - 40px,1180px)}.hero{gap:27px;padding:52px 0}.art-frame img{aspect-ratio:1.05}.stat{padding:5px 15px}.stat-symbol{display:none}.skills{grid-template-columns:repeat(2,1fr)}.small-projects{grid-template-columns:repeat(2,1fr)}.section{padding:52px 0}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.nav{min-height:auto;padding:16px 0;flex-wrap:wrap;gap:12px}.nav-links{width:100%;gap:10px 20px;font-size:.8rem}.nav-links .btn{display:none}.hero{grid-template-columns:1fr;gap:30px;padding:38px 0 35px}.hero h1{font-size:clamp(2.55rem,10vw,4rem)}.hero-desc{font-size:1rem}.art-frame img{aspect-ratio:1.5}.stats{margin-bottom:40px;grid-template-columns:repeat(3,1fr);padding:15px 0}.stat{padding:5px 9px}.stat strong{font-size:1.3rem}.stat span:last-child{font-size:.70rem}.section-head{display:block;margin-bottom:22px}.section-head p{margin-top:12px}.projects,.about-grid,.cert-grid{grid-template-columns:1fr;gap:18px}.small-projects{grid-template-columns:1fr}.small-card{min-height:150px}.skills{gap:10px}.skill{padding:17px}.skill h3{font-size:1.12rem}.project-cover{min-height:175px;padding:23px}.project-body{padding:22px}.footer-note{margin-top:25px}.foot-grid{flex-direction:column;align-items:flex-start!important}footer{border-radius:26px 26px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
 </head>
 <body>
-  <a href="#conteudo" class="skip">Ir para o conteúdo</a>
-  <header class="masthead" id="top">
-    <div class="wrap">
-      <nav aria-label="Navegação principal">
-        <a href="#top" class="brand">Ingrid Ferreira</a>
-        <div class="nav-links">
-          <a href="#projetos">Projetos</a>
-          <a href="#sobre">Sobre</a>
-          <a href="#habilidades">Habilidades</a>
-          <a href="#certificacoes">Certificados</a>
-          <a href="#contato">Contato</a>
-        </div>
-      </nav>
-      <div class="hero">
-        <h1>Ingrid Ferreira</h1>
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <p class="hero-role">Análise de Dados &amp; Business Intelligence.</p>
-            <p class="hero-intro">Sou graduada em Análise e Desenvolvimento de Sistemas, com foco em Dados e BI. Desenvolvo projetos em Power BI e Excel para transformar indicadores em informações que apoiam a tomada de decisão.</p>
-            <div class="actions">
-              <a href="#projetos" class="button">Ver projetos <span aria-hidden="true">↓</span></a>
-              <a href="https://github.com/ingridgabi">GitHub</a>
-            </div>
-          </div>
-          <figure class="portrait">
-            <div class="portrait-crop">
-              <img src="assets/retrato-ingrid.png" alt="Ingrid Ferreira" width="309" height="319">
-            </div>
-            <figcaption>Power BI / Excel / SQL em aprendizado</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main id="conteudo">
-    <section id="projetos">
-      <div class="wrap">
-        <header class="section-title">
-          <h2>Projetos de dados</h2>
-        </header>
-        <article class="feature" style="margin-bottom: 16px; background: #e8d7bb;">
-          <div>
-            <p class="eyebrow">Logística internacional · Projeto autoral</p>
-            <h3>Logistics Intelligence</h3>
-            <p>Torre de controle de exportações marítimas que simula o acompanhamento de uma operação internacional, com programação de embarques, gestão de ocorrências e indicadores de desempenho.</p>
-            <h4>Da experiência operacional à tecnologia</h4>
-            <p>Projeto inspirado na minha experiência profissional em logística, desenvolvido com HTML, CSS e JavaScript e exclusivamente com dados fictícios.</p>
-            <div class="actions"><a class="button" href="projetos/logistics-intelligence.html" target="_blank" rel="noopener">Explorar dashboard interativo</a></div>
-          </div>
-          <div class="panel">
-            <h4>O que o painel acompanha</h4>
-            <dl>
-              <div><dt>Visão executiva</dt><dd>Indicadores e alertas da operação de exportação.</dd></div>
-              <div><dt>Programação de embarques</dt><dd>Planejamento, coleta, carregamento e acompanhamento dos prazos.</dd></div>
-              <div><dt>Transportadoras e agentes</dt><dd>Desempenho e acompanhamento operacional.</dd></div>
-              <div><dt>Custos de exportação</dt><dd>Frete marítimo e comparação de custos.</dd></div>
-            </dl>
-          </div>
-        </article>
-        <article class="feature">
-          <div>
-            <p class="eyebrow">Power BI · Projeto acadêmico em andamento</p>
-            <h3>Rede Aurora</h3>
-            <p>Dashboard comercial desenvolvido em equipe, com evolução em fases, para acompanhar resultados de vendas, atingimento de metas, desempenho das filiais e conversão de orçamentos.</p>
-            <h4>Minha contribuição</h4>
-            <p>Criação e conferência de medidas DAX, validação dos indicadores e organização dos visuais do painel.</p>
-            <div class="actions"><a class="button" href="https://app.powerbi.com/view?r=eyJrIjoiMjViZDY0NmMtYjU4OS00NmFiLWI0YTItOWNiMmM4MDU0N2YxIiwidCI6IjRkN2ZkODgwLTVjZGQtNGZiMC04YTMyLWYxYzNjYzM0NDc2ZCJ9" target="_blank" rel="noopener">Fase 1 — Indicadores comerciais</a>
-              <a class="button" href="https://app.powerbi.com/view?r=eyJrIjoiZTk5YzZmZGYtMGMwZS00ZGU3LWFiNGUtYThhY2VlMWMwYWQzIiwidCI6IjRkN2ZkODgwLTVjZGQtNGZiMC04YTMyLWYxYzNjYzM0NDc2ZCJ9" target="_blank" rel="noopener">Fase 2 — Metas e desempenho</a></div>
-          </div>
-          <div class="panel">
-            <h4>O que o painel analisa</h4>
-            <dl>
-              <div><dt>Faturamento</dt><dd>Valor vendido em relação à meta.</dd></div>
-              <div><dt>Volume de serviços</dt><dd>Quantidade realizada em relação à meta.</dd></div>
-              <div><dt>Atingimento de metas</dt><dd>Classificação do desempenho em valor e quantidade.</dd></div>
-              <div><dt>Conversão de orçamentos</dt><dd>Funil de aprovação e análise de orçamentos perdidos.</dd></div>
-              <div><dt>Recortes de análise</dt><dd>Rede, filial, cidade, profissional, vendedor, serviço e grupo de serviço.</dd></div>
-            </dl>
-          </div>
-        </article>
-        <div class="cards">
-          <article class="card">
-            <p class="eyebrow">Power BI</p>
-            <h3>Dashboard interativo</h3>
-            <p>Painel de análise de desempenho com indicadores e visualizações interativas.</p>
-            <a href="https://app.powerbi.com/links/_wrpnUfIxX?ctid=38ae2f02-5710-4e12-80bb-83600c3fdf1e&amp;pbi_source=linkShare">Abrir no Power BI</a>
-          </article>
-          <article class="card">
-            <p class="eyebrow">Excel</p>
-            <h3>Planejador financeiro</h3>
-            <p>Planilha automatizada para acompanhar entradas e despesas em 12 abas mensais, com resumo anual.</p>
-            <a href="projetos/planejador-financeiro.xlsx" download>Baixar planilha</a>
-          </article>
-          <article class="card">
-            <p class="eyebrow">Excel</p>
-            <h3>Controle de crédito</h3>
-            <p>Planilha criada para centralizar informações de crédito e facilitar o acompanhamento entre áreas.</p>
-          </article>
-        </div>
-        <details>
-          <summary>Ver projetos complementares</summary>
-          <div class="cards">
-            <article class="card"><h3>ClientHealth</h3><p>Workspace de Customer Success.</p><a href="https://clienthealth.pages.dev/">Abrir ClientHealth</a></article>
-            <article class="card"><h3>IngridDesk</h3><p>Workspace de suporte ao cliente.</p><a href="https://ingriddesk.netlify.app/">Abrir IngridDesk</a></article>
-            <article class="card"><h3>Doce Mel Gestão</h3><p>Demonstração de gestão para pequenos negócios.</p><a href="https://ingridgabi.github.io/docemel-gestao/demo.html">Abrir demonstração</a><a href="https://github.com/Ingridgabi/docemel-gestao">Ver código no GitHub</a></article>
-          </div>
-        </details>
-      </div>
-    </section>
-    <section id="sobre">
-      <div class="wrap profile-grid">
-        <div class="about">
-          <header class="section-title"><h2>Sobre mim</h2></header>
-          <p>Sou graduada em Análise e Desenvolvimento de Sistemas, com foco em Análise de Dados e Business Intelligence.</p>
-          <p>Tenho experiência em operações e acompanhamento de indicadores de logística, conferência de informações e investigação de divergências. Aplico essa experiência em projetos de dados com Power BI, DAX, Power Query e Excel, com foco em dashboards, metas e indicadores de desempenho.</p>
-          <div class="formation" id="trajetoria">
-            <strong>Análise e Desenvolvimento de Sistemas</strong>
-            <span>Universidade Cruzeiro do Sul · graduação concluída em dezembro de 2026</span>
-          </div>
-        </div>
-        <div id="habilidades">
-          <header class="section-title"><h2>Habilidades</h2></header>
-          <dl class="skills">
-            <div><dt>Power BI</dt><dd>Power Query, medidas DAX e visualização de indicadores.</dd></div>
-            <div><dt>Excel intermediário</dt><dd>PROCX, PROCV, SOMASE e automação de planilhas com VBA.</dd></div>
-            <div><dt>SQL em aprendizado</dt><dd>Fundamentos de consultas a bancos de dados.</dd></div>
-          </dl>
-        </div>
-      </div>
-    </section>
-    <section id="certificacoes">
-      <div class="wrap">
-        <header class="section-title"><h2>Certificados</h2></header>
-        <ul class="credentials" aria-label="Certificados de dados e BI">
-          <li><strong>DAX Básico</strong><time datetime="2026-11-16">16 de novembro de 2026</time></li>
-          <li><strong>Modelagem de Dados</strong><time datetime="2026-11-16">16 de novembro de 2026</time></li>
-          <li><strong>Power Query Básico</strong><time datetime="2026-10-14">14 de outubro de 2026</time></li>
-          <li><strong>Fundamentos do Power BI</strong><time datetime="2026-10-12">12 de outubro de 2026</time></li>
-        </ul>
-        <details>
-          <summary>Outros cursos e certificações</summary>
-          <ul>
-            <li>Introdução à Análise de Dados</li>
-            <li>Customer Success</li>
-            <li>Regimes Aduaneiros Especiais e Logística Internacional</li>
-            <li>HTML &amp; CSS — fundamentos</li>
-          </ul>
-        </details>
-      </div>
-    </section>
-  </main>
-  <footer id="contato">
-    <div class="wrap">
-      <p class="eyebrow">Contato</p>
-      <h2>Vamos conversar?</h2>
-      <p>Busco oportunidades júnior em Análise de Dados e BI.</p>
-      <div class="actions">
-        <a href="mailto:ingridgabriela432@gmail.com">E-mail</a>
-        <a href="https://www.linkedin.com/in/ingrid-ferreira-cs">LinkedIn</a>
-        <a href="https://github.com/ingridgabi">GitHub</a>
-      </div>
-    </div>
-  </footer>
-</body>
-</html>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+<header class="wrap">
+<nav class="nav" aria-label="Navegação principal">
+<a href="#top" class="brand"><span class="monogram" aria-hidden="true">IF</span> Ingrid Ferreira</a>
+<div class="nav-links"><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#habilidades">Habilidades</a><a href="#certificacoes">Certificados</a><a class="btn small" href="#contato">Contato ↗</a></div>
+</nav>
+<div class="hero" id="top">
+<div class="hero-copy"><p class="eyebrow">Logística internacional · Power BI · Dados</p><h1>Da operação<br> à <em>inteligência</em><br> de dados.</h1><p class="hero-desc">Sou Ingrid, graduada em Análise e Desenvolvimento de Sistemas, com mais de cinco anos de experiência em logística. Transformo processos, indicadores e informações em soluções que facilitam o planejamento e a tomada de decisão.</p><div class="actions"><a class="btn" href="#projetos">Conheça meus projetos <span aria-hidden="true">↓</span></a><a class="btn alt" href="https://www.linkedin.com/in/ingrid-ferreira-cs" target="_blank" rel="noopener">LinkedIn ↗</a></div></div>
+<figure class="hero-art"><div class="art-frame"><img src="assets/export-flow.jpg" alt="Ilustração em miniatura de fábrica, caminhão, terminal portuário e navio de contêineres, representando a cadeia de exportação" width="1400" height="788"></div><span class="art-label">✦ Da fábrica ao mundo</span><div class="profile-float"><div class="avatar"><img src="assets/retrato-ingrid.png" alt="Ingrid Ferreira" width="309" height="319"></div><div><strong>Ingrid Ferreira</strong><span>Logística &amp; Business Intelligence</span></div></div></figure>
+</div>
+<div class="stats" aria-label="Experiência profissional">
+<div class="stat"><span class="stat-symbol" aria-hidden="true">✧</span><div><strong>5+ anos</strong><span>de experiência em logística</span></div></div>
+<div class="stat"><span class="stat-symbol" aria-hidden="true">↗</span><div><strong>~45</strong><span>embarques internacionais acompanhados por semana</span></div></div>
+<div class="stat"><span class="stat-symbol" aria-hidden="true">✓</span><div><strong>ADS</strong><span>graduação concluída em 2026</span></div></div>
+</div>
+</header>
+<main id="conteudo">
+<section class="section" id="projetos"><div class="wrap"><header class="section-head"><div><p class="eyebrow">Portfólio de projetos</p><h2>Soluções que conectam dados e operação</h2></div><p>Projetos práticos de logística, análise de desempenho e Business Intelligence, com foco em clareza e decisão.</p></header>
+<div class="projects">
+<article class="project"><div class="project-cover cover-logistics"><p class="eyebrow">Projeto autoral · Exportações</p><h3>Logistics Intelligence</h3></div><div class="project-body"><p>Torre de controle de exportações marítimas, inspirada na minha experiência com programação de embarques. Simula o fluxo de exportação, da planta ao destino internacional, com <strong>dados exclusivamente fictícios.</strong></p><p class="body-label">O que você encontra</p><p>Visão executiva, programação, OTD e OTIF, transporte, documentação, alertas, rastreamento e custos de exportação.</p><div class="tags"><span class="tag">Logística internacional</span><span class="tag">KPIs</span><span class="tag">HTML · CSS · JavaScript</span></div><div class="actions"><a class="btn" href="projetos/logistics-intelligence.html" target="_blank" rel="noopener">Explorar dashboard ↗</a></div></div></article>
+<article class="project"><div class="project-cover cover-power"><p class="eyebrow">Power BI · Projeto acadêmico</p><h3>Rede<br>Aurora</h3><div class="mini-dashboard" aria-hidden="true"><div class="screen-title">Indicadores comerciais</div><div class="mini-metrics"><i></i><i></i><i></i></div><div class="mini-chart"><i style="--h:37%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:73%"></i><i style="--h:60%"></i><i style="--h:88%"></i></div></div></div><div class="project-body"><p>Dashboard comercial desenvolvido em equipe para analisar vendas, metas, desempenho das filiais e conversão de orçamentos.</p><p class="body-label">Minha contribuição</p><p>Medidas DAX, validação de indicadores, conferência de resultados e organização dos visuais para apoiar a tomada de decisão.</p><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Modelagem</span></div><div class="actions"><a class="btn small" href="https://app.powerbi.com/view?r=eyJrIjoiMjViZDY0NmMtYjU4OS00NmFiLWI0YTItOWNiMmM4MDU0N2YxIiwidCI6IjRkN2ZkODgwLTVjZGQtNGZiMC04YTMyLWYxYzNjYzM0NDc2ZCJ9" target="_blank" rel="noopener">Fase 1 ↗</a><a class="btn small alt" href="https://app.powerbi.com/view?r=eyJrIjoiZTk5YzZmZGYtMGMwZS00ZGU3LWFiNGUtYThhY2VlMWMwYWQzIiwidCI6IjRkN2ZkODgwLTVjZGQtNGZiMC04YTMyLWYxYzNjYzM0NDc2ZCJ9" target="_blank" rel="noopener">Fase 2 ↗</a></div></div></article>
+</div>
+<div class="small-projects">
+<article class="small-card"><p class="eyebrow">Power BI</p><h3>Dashboard interativo</h3><p>Análise de desempenho com indicadores e visualizações interativas.</p><a class="textlink" href="https://app.powerbi.com/links/_wrpnUfIxX?ctid=38ae2f02-5710-4e12-80bb-83600c3fdf1e&amp;pbi_source=linkShare" target="_blank" rel="noopener">Abrir no Power BI ↗</a></article>
+<article class="small-card"><p class="eyebrow">Excel</p><h3>Planejador financeiro</h3><p>Planilha automatizada para entradas, despesas e resumo anual.</p><a class="textlink" href="projetos/planejador-financeiro.xlsx" download>Baixar planilha ↓</a></article>
+<article class="small-card"><p class="eyebrow">Excel</p><h3>Controle de crédito</h3><p>Centralização de informações de crédito e acompanhamento entre áreas.</p></article>
+</div>
+<details><summary>Ver projetos complementares de tecnologia</summary><div class="small-projects"><article class="small-card"><h3>ClientHealth</h3><p>Workspace de Customer Success.</p><a class="textlink" href="https://clienthealth.pages.dev/" target="_blank" rel="noopener">Abrir ClientHealth ↗</a></article><article class="small-card"><h3>IngridDesk</h3><p>Workspace de suporte ao cliente.</p><a class="textlink" href="https://ingriddesk.netlify.app/" target="_blank" rel="noopener">Abrir IngridDesk ↗</a></article><article class="small-card"><h3>Doce Mel Gestão</h3><p>Demonstração de gestão para pequenos negócios.</p><a class="textlink" href="https://ingridgabi.github.io/docemel-gestao/demo.html" target="_blank" rel="noopener">Abrir demonstração ↗</a><a class="textlink" href="https://github.com/Ingridgabi/docemel-gestao" target="_blank" rel="noopener">Código no GitHub ↗</a></article></div></details>
+</div></section>
+<section class="section" id="sobre"><div class="wrap"><header class="section-head"><div><p class="eyebrow">Sobre mim</p><h2>Experiência real, olhar analítico.</h2></div></header><div class="about-grid"><div class="about-card"><h3>Entender a operação para transformar os dados.</h3><p>Durante mais de cinco anos na Plena Alimentos, evoluí de jovem aprendiz a Analista de Logística Júnior, acompanhando operações internacionais de exportação de alimentos.</p><p>Atuei na programação e no acompanhamento de cerca de 45 embarques internacionais por semana, no relacionamento com fornecedores, transportadoras, agentes de carga e áreas internas, no monitoramento de prazos e custos e no tratamento de divergências operacionais.</p><p>Hoje, combino essa vivência com minha formação em tecnologia para desenvolver soluções de análise de dados, visualização de indicadores e organização de processos com Power BI, Excel, DAX e Power Query.</p></div><div><h3>Minha trajetória</h3><div class="journey"><div class="journey-item"><small>Mais de 5 anos de experiência</small><strong>Plena Alimentos · Logística</strong><p>De jovem aprendiz a Analista de Logística Júnior. Exportações, programação, acompanhamento e indicadores.</p></div><div class="journey-item"><strong>CR Cert · Atendimento e suporte</strong><p>Orientação consultiva, acompanhamento de solicitações e resolução de pendências.</p></div><div class="journey-item"><small>Dezembro de 2026</small><strong>Graduação em Análise e Desenvolvimento de Sistemas</strong><p>Universidade Cruzeiro do Sul.</p></div></div></div></div></div></section>
+<section class="section" id="habilidades"><div class="wrap"><header class="section-head"><div><p class="eyebrow">Competências</p><h2>O que levo para a operação</h2></div><p>Conhecimento operacional e ferramentas de dados aplicados a problemas reais.</p></header><div class="skills">
+<article class="skill"><div class="skill-mark" aria-hidden="true">↗</div><h3>Logística internacional</h3><p>Exportação marítima, programação, acompanhamento de embarques, prazos e custos de frete.</p></article>
+<article class="skill"><div class="skill-mark" aria-hidden="true">BI</div><h3>Power BI</h3><p>Dashboards interativos, modelagem de dados, medidas DAX e Power Query.</p></article>
+<article class="skill"><div class="skill-mark" aria-hidden="true">XLS</div><h3>Excel</h3><p>PROCX, PROCV, SOMASE, controles operacionais, análise de bases e automação de planilhas com VBA.</p></article>
+<article class="skill"><div class="skill-mark" aria-hidden="true">KPI</div><h3>Indicadores de desempenho</h3><p>Análise de prazos, ocorrências, custos, metas e investigação de divergências.</p></article>
+<article class="skill"><div class="skill-mark" aria-hidden="true">SQL</div><h3>Dados e tecnologia</h3><p>Fundamentos de SQL em aprendizado e desenvolvimento de interfaces com HTML, CSS e JavaScript.</p></article>
+<article class="skill"><div class="skill-mark" aria-hidden="true">✦</div><h3>Relacionamento operacional</h3><p>Comunicação com transportadoras, agentes de carga, fornecedores e clientes internos e externos.</p></article>
+</div></div></section>
+<section class="section" id="certificacoes"><div class="wrap"><header class="section-head"><div><p class="eyebrow">Formação contínua</p><h2>Certificados e cursos</h2></div></header><div class="cert-grid">
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>Regimes Aduaneiros Especiais e Logística Internacional</strong><span>Logística internacional</span></div></div>
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>DAX Básico</strong><span>16/11/2026</span></div></div>
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>Modelagem de Dados</strong><span>16/11/2026</span></div></div>
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>Power Query Básico</strong><span>14/10/2026</span></div></div>
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>Fundamentos do Power BI</strong><span>12/10/2026</span></div></div>
+<div class="certificate"><span class="cert-mark" aria-hidden="true">✧</span><div><strong>Introdução à Análise de Dados</strong><span>Dados e inteligência de negócios</span></div></div>
+</div><details><summary>Outros cursos e certificações</summary><ul><li>Customer Success</li><li>HTML &amp; CSS — fundamentos</li></ul></details></div></section>
+</main>
+<footer id="contato"><div class="wrap"><div class="foot-grid"><div><p class="eyebrow" style="color:#e5c18c;margin-top:0">Contato</p><h2>Vamos conectar logística e tecnologia?</h2><p>Busco oportunidades em logística, operações, indicadores e Business Intelligence.</p><p>Belo Horizonte e região · Remoto ou híbrido</p></div><div class="foot-links"><a class="btn" href="mailto:ingridgabriela432@gmail.com">E-mail</a><a class="btn" href="https://www.linkedin.com/in/ingrid-ferreira-cs" target="_blank" rel="noopener">LinkedIn ↗</a><a class="btn" href="https://github.com/ingridgabi" target="_blank" rel="noopener">GitHub ↗</a></div></div><div class="footer-note">© 2026 Ingrid Ferreira · Portfólio profissional</div></div></footer>
+</body></html>
